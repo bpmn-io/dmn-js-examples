@@ -2,5 +2,27 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "github>bpmn-io/renovate-config:recommended"
+  ],
+  "packageRules": [
+    {
+      "description": "bump the toolkit range on every release",
+      "matchPackageNames": [
+        "dmn-js"
+      ],
+      "rangeStrategy": "bump"
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "toolkit version in unpkg links of the examples (one directory deep)",
+      "managerFilePatterns": [
+        "/^[^/]+/[^/]+\\.(html|md)$/"
+      ],
+      "matchStrings": [
+        "unpkg\\.com/(?<depName>dmn-js)@(?<currentValue>\\d+\\.\\d+\\.\\d+)/"
+      ],
+      "datasourceTemplate": "npm"
+    }
   ]
 }
