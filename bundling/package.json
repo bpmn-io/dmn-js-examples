@@ -34,6 +34,6 @@
     "webpack-dev-server": "^6.1.0"
   },
   "dependencies": {
-    "dmn-js": "^18.0.0"
+    "dmn-js": "^18.1.0"
   }
 }
